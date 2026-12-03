@@ -1,0 +1,37 @@
+# Local notes / tooling (never committed)
+CLAUDE.md
+.claude/
+*.notes.md
+notes/
+.agent/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+db.sqlite3
+backend/staticfiles/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel / misc
+.vercel
