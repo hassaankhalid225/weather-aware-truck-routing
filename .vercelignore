@@ -1,0 +1,12 @@
+# Allowlist: upload only what the two services build from.
+/*
+!/backend
+!/frontend
+!/vercel.json
+/backend/**/__pycache__
+/backend/.pytest_cache
+/backend/.ruff_cache
+/backend/staticfiles
+/backend/db.sqlite3
+/frontend/node_modules
+/frontend/dist
