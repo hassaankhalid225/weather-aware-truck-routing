@@ -189,7 +189,7 @@ export default function MapView({ plan, selectedId, onSelect, heat, heatLayer, c
   const selected = plan?.routes.find((r) => r.id === selectedId) ?? null
   const others = plan?.routes.filter((r) => r.id !== selectedId) ?? []
   return (
-    <MapContainer center={US_CENTER} zoom={4} minZoom={3} maxZoom={16} preferCanvas zoomControl={false}
+    <MapContainer center={US_CENTER} zoom={4} minZoom={3} maxZoom={16} zoomSnap={0.25} zoomDelta={0.5} preferCanvas zoomControl={false}
       className="map" attributionControl>
       <TileLayer
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
