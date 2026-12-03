@@ -20,7 +20,9 @@ from trips.services import risk
 from trips.services.geo import cumulative_miles, resample
 
 HOURS = 49  # 0..48 inclusive
-MAX_POINTS = 300
+# Open-Meteo bills each location as one API call (free tier: ~600/min), so the grid
+# stays small; the browser's bilinear upscaling keeps it smooth on screen.
+MAX_POINTS = 150
 MIN_CELL_MILES = 7.0  # ~ the 0.1° weather grid; finer cells would just repeat data
 MILES_PER_DEG_LAT = 69.0
 
