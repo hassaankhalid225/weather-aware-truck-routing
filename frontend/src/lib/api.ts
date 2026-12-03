@@ -2,9 +2,11 @@ import type { Heatmap, LatLngTuple, Place, TripInput, TripPlan } from './types'
 
 export class ApiError extends Error {
   field?: string
-  constructor(message: string, field?: string) {
+  status?: number
+  constructor(message: string, field?: string, status?: number) {
     super(message)
     this.field = field
+    this.status = status
   }
 }
 
@@ -25,6 +27,7 @@ async function call<T>(url: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(
       body?.error ?? `Request failed (${resp.status}).`,
       fields ? Object.keys(fields)[0] : undefined,
+      resp.status,
     )
   }
   return body as T

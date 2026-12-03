@@ -60,7 +60,18 @@ export default function App() {
     setHeat(null)
     setHeatStatus('loading')
     setHeatError(null)
-    fetchHeatmap(p.routes.map((r) => r.trace), p.request.departure, p.request.load_lb, ctrl.signal)
+    const request = () =>
+      fetchHeatmap(p.routes.map((r) => r.trace), p.request.departure, p.request.load_lb, ctrl.signal)
+    // Free weather APIs occasionally rate-limit for a few seconds: retry a gateway error once.
+    const retryOnce = (e: Error) =>
+      e instanceof ApiError && e.status === 502
+        ? new Promise<void>((resolve) => window.setTimeout(resolve, 4000)).then(() => {
+            if (ctrl.signal.aborted) throw new DOMException('aborted', 'AbortError')
+            return request()
+          })
+        : Promise.reject(e)
+    request()
+      .catch(retryOnce)
       .then((h) => {
         setHeat(h)
         setHeatStatus('ready')
